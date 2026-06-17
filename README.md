@@ -191,14 +191,21 @@ chmod +x run-tests.sh
 
 ---
 
-## ✅ Bitirdiğinde — "Tamamladım" Butonu
+## ✅ Skorun Nasıl Kaydolur (Panelde Tik)
 
-Tüm testler yeşil olduğunda:
-1. Code2Work platformunda bu projenin sayfasına git.
-2. **"Tamamladım"** butonuna bas.
-3. Skorun **100** olarak kaydedilir, modül tamamlama yüzdene yansır.
+Bu projede **"Tamamladım" butonu yok** — skorun otomatik kaydedilir:
 
-> Not: Test runner'ı backend'de değil senin bilgisayarında çalışır. Dürüst olarak kendi denemenden sonra butona bas — testler geçmediyse skor isteme.
+1. **Öğrenci numaranı yaz:** `student_id.txt` dosyasını aç, içindeki `123456`'yı sil, **Kaizu'daki kendi öğrenci numaranı** yaz, kaydet.
+2. **Testleri çalıştır:** `./run-tests.sh` (Windows: `.\run-tests.ps1`).
+3. Test çalıştırıcı, kaç testi geçtiğini hesaplar ve skorunu **otomatik Kaizu'ya gönderir**. Çıktının sonunda şunu görürsün:
+   ```
+   ✅ Skorun (100/100) Kaizu'ya kaydedildi. Panelde tik birazdan görünür.
+   ```
+4. Tüm testler geçtiğinde (100/100) panelde **yeşil tik** gelir.
+
+> **Önemli:** Skor, testleri **`run-tests.sh` ile** çalıştırınca gönderilir. IDE içinde tek tek test çalıştırmak geliştirme içindir, tik göndermez — tik için `run-tests.sh`'i bir kez çalıştır.
+>
+> Testler senin bilgisayarında çalışır; skorun gerçek test sonucundan gelir.
 
 ---
 

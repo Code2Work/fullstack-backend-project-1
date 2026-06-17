@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Banka Hesap Yönetimi — Test Çalıştırıcı (Mac / Linux)
-# JUnit testlerini derleyip çalıştırır.
-
-set -e
+# JUnit jar'ını indirir, derler, testleri çalıştırır.
+# Skoru Kaizu'ya GÖNDEREN kısım Java tarafındadır (tests/C2WScoreReporter.java) —
+# testler bitince otomatik POST eder. Burada ekstra bir şey yapmana gerek yok.
 
 JUNIT_VERSION="1.10.2"
 JUNIT_JAR="lib/junit-platform-console-standalone-${JUNIT_VERSION}.jar"
@@ -17,38 +17,25 @@ if [ ! -f "$JUNIT_JAR" ]; then
     elif command -v wget >/dev/null 2>&1; then
         wget -q -O "$JUNIT_JAR" "$JUNIT_URL"
     else
-        echo "❌ curl veya wget bulunamadı. Lütfen JUnit JAR'ı manuel indir:"
-        echo "   $JUNIT_URL"
-        echo "   → lib/junit-platform-console-standalone-${JUNIT_VERSION}.jar"
+        echo "❌ curl veya wget bulunamadı. JUnit JAR'ı manuel indir: $JUNIT_URL"
         exit 1
     fi
     echo "✓ JUnit indirildi."
 fi
 
-# 2. Derle (src + tests → bin)
+# 2. Derle (src + tests + reporter → bin)
 echo "→ Kaynak ve testler derleniyor..."
 rm -rf bin
 mkdir -p bin
-
-javac -d bin -cp "$JUNIT_JAR" \
-    $(find src -name "*.java") \
-    $(find tests -name "*.java")
-
-if [ $? -ne 0 ]; then
+if ! javac -d bin -cp "$JUNIT_JAR" $(find src -name "*.java") $(find tests -name "*.java"); then
     echo "❌ Derleme hatası — yukarıdaki mesajlara bak."
     exit 1
 fi
 
-# 3. Testleri çalıştır
+# 3. Reporter'ın otomatik kaydı için META-INF/services'i classpath köküne (bin) kopyala
+cp -r tests/META-INF bin/
+
+# 4. Testleri çalıştır — C2WScoreReporter testler bitince skoru otomatik gönderir
 echo "→ Testler çalışıyor..."
 echo ""
 java -jar "$JUNIT_JAR" --class-path bin --scan-class-path --details=tree --disable-banner
-
-EXIT=$?
-echo ""
-if [ $EXIT -eq 0 ]; then
-    echo "✅ Tüm testler GEÇTİ! Platformda 'Tamamladım' butonuna basabilirsin."
-else
-    echo "❌ Bazı testler başarısız. Yukarıdaki kırmızıları çöz ve tekrar dene."
-fi
-exit $EXIT
