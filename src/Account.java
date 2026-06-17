@@ -15,7 +15,7 @@ public class Account {
     public static int totalTransactionCount = 0;
 
     /** Hesap bakiyesinin düşebileceği minimum değer. */
-    public static final double MIN_BALANCE = 0;
+    public static double MIN_BALANCE = 0;
 
     // -------------------------------------------------------------------------
     // Instance alanlar — TÜMÜ private olmalı (encapsulation)
@@ -40,10 +40,10 @@ public class Account {
      */
     public Account(String accountNumber, String ownerName, String pin, double initialBalance) {
         // TODO 1: Parametreleri doğrula (guard clause — exception kullanma, henüz öğrenilmedi).
-        //   - accountNumber null veya boş ise System.err'e hata yaz ve return et.
-        //   - ownerName null veya boş ise System.err'e hata yaz ve return et.
-        //   - pin null veya boş ise System.err'e hata yaz ve return et.
-        //   - initialBalance < MIN_BALANCE ise System.err'e hata yaz ve return et.
+        //   - accountNumber null veya boş ise ekrana hata yaz ve return et.
+        //   - ownerName null veya boş ise ekrana hata yaz ve return et.
+        //   - pin null veya boş ise ekrana hata yaz ve return et.
+        //   - initialBalance < MIN_BALANCE ise ekrana hata yaz ve return et.
 
         // TODO 2: Parametreleri ilgili instance alanlara ata.
 
@@ -60,7 +60,7 @@ public class Account {
      * @param amount Yatırılacak miktar (pozitif olmalı)
      */
     public void deposit(double amount) {
-        // TODO 4: amount <= 0 ise System.err'e hata yaz ve metoddan çık.
+        // TODO 4: amount <= 0 ise ekrana hata yaz ve metoddan çık.
         // TODO 5: balance'ı amount kadar artır.
         // TODO 6: totalTransactionCount değerini 1 artır.
         // TODO 7: İşlem başarılı mesajını System.out'a yaz (örn: "200.0 TL yatırıldı.").
@@ -74,9 +74,9 @@ public class Account {
      * @return İşlem başarılıysa true, başarısızsa false
      */
     public boolean withdraw(double amount, String enteredPin) {
-        // TODO 8: PIN doğrulaması yap. Yanlışsa System.err'e yaz ve false döndür.
+        // TODO 8: PIN doğrulaması yap. Yanlışsa ekrana yaz ve false döndür.
         //   Dikkat: String karşılaştırmasında == değil .equals() kullan!
-        // TODO 9: amount <= 0 ise System.err'e yaz ve false döndür.
+        // TODO 9: amount <= 0 ise ekrana yaz ve false döndür.
         // TODO 10: (balance - amount) < MIN_BALANCE ise "Yetersiz bakiye" yaz ve false döndür.
         // TODO 11: balance'ı amount kadar azalt.
         // TODO 12: totalTransactionCount değerini 1 artır.
@@ -91,7 +91,7 @@ public class Account {
      * @return Bakiye, PIN yanlışsa -1
      */
     public double getBalance(String enteredPin) {
-        // TODO 14: PIN doğrulaması yap. Yanlışsa System.err'e yaz ve -1 döndür.
+        // TODO 14: PIN doğrulaması yap. Yanlışsa ekrana yaz ve -1 döndür.
         // TODO 15: Doğruysa balance değerini döndür.
         return -1; // TODO: bu satırı güncelle
     }
@@ -104,8 +104,8 @@ public class Account {
      * @return Değişiklik başarılıysa true, başarısızsa false
      */
     public boolean changePin(String oldPin, String newPin) {
-        // TODO 16: oldPin mevcut pin ile eşleşmiyorsa System.err'e yaz ve false döndür.
-        // TODO 17: newPin null veya boş ise System.err'e yaz ve false döndür.
+        // TODO 16: oldPin mevcut pin ile eşleşmiyorsa ekrana yaz ve false döndür.
+        // TODO 17: newPin null veya boş ise ekrana yaz ve false döndür.
         // TODO 18: pin alanını newPin ile güncelle.
         // TODO 19: Başarı mesajı yaz ve true döndür.
         return false; // TODO: bu satırı güncelle
@@ -127,7 +127,6 @@ public class Account {
      * Örn: "Hesap[TR001 | Ali Veli | 1500.0 TL]"
      * Güvenlik: PIN bu metotta GÖRÜNTÜLENMEMELİDİR.
      */
-    @Override
     public String toString() {
         // TODO 21: accountNumber, ownerName ve balance'ı içeren, PIN içermeyen bir
         //          String oluştur ve döndür.

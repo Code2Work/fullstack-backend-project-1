@@ -20,7 +20,7 @@ public class Bank {
      * @param account Eklenecek hesap (null olmamalı)
      */
     public void addAccount(Account account) {
-        // TODO 1: account null ise System.err'e hata yaz ve metoddan çık.
+        // TODO 1: account null ise ekrana hata yaz ve metoddan çık.
         // TODO 2: size >= accounts.length ise "Dizi dolu" yaz ve metoddan çık.
         // TODO 3: accounts[size] = account ata ve size'ı 1 artır.
         // TODO 4: "Hesap eklendi: " + account bilgisini System.out'a yaz.
